@@ -1,6 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
-import { SearchX } from "lucide-react";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { SearchRemoveIcon } from "@hugeicons/core-free-icons";
 import { assets, drivers } from "@/lib/data";
 import type { DriverFilter } from "@/lib/types";
 import { AssetLogo } from "./AssetLogo";
@@ -25,13 +26,13 @@ export function PortfolioDriversTable({ query }: { query: string }) {
         <h2 className="text-xl text-ink/80">Portfolio Drivers</h2>
         <Tabs label="Driver filter" value={filter} onChange={setFilter} items={[{ id: "all", label: "All Holdings" }, { id: "contributors", label: "Contributors" }, { id: "distractors", label: "Distractors" }]} />
       </div>
-      <div className="mt-5 overflow-x-auto rounded-2xl border border-line bg-white p-4">
-        <table className="w-full min-w-[560px] text-left">
+<div className="drivers-scroll mt-5 max-h-[270px] overflow-x-auto overflow-y-auto rounded-2xl border border-line bg-white p-4">
+            <table className="w-full min-w-[560px] text-left">
           <thead className="text-sm font-normal text-muted">
             <tr><th className="pb-3 font-normal">Assets</th><th className="pb-3 font-normal">Contribution to Return</th><th className="pb-3 font-normal">Return</th><th className="pb-3 text-right font-normal">Portfolio Weight</th></tr>
           </thead>
           <tbody>
-            {rows.map((r) => (
+            {rows.map((r, index) => (
               <tr key={r.assetId} className="border-t border-line">
                 <td className="py-3"><div className="flex items-center gap-3"><AssetLogo asset={r.asset} /><div><p className="font-medium">{r.asset.name}</p><p className="text-sm text-muted">{r.asset.ticker}</p></div></div></td>
                 <td className="py-3">
@@ -46,7 +47,7 @@ export function PortfolioDriversTable({ query }: { query: string }) {
             ))}
           </tbody>
         </table>
-        {rows.length === 0 && <div className="flex flex-col items-center gap-2 py-10 text-sm text-muted"><SearchX size={24} />No holdings in this view.</div>}
+        {rows.length === 0 && <div className="flex flex-col items-center gap-2 py-10 text-sm text-muted"><HugeiconsIcon icon={SearchRemoveIcon} size={24} strokeWidth={1.8} />No holdings in this view.</div>}
       </div>
     </section>
   );

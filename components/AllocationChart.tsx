@@ -1,7 +1,8 @@
 "use client";
 import { useState } from "react";
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
-import { ArrowUpRight } from "lucide-react";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
 import { allocations } from "@/lib/data";
 import type { AllocationView } from "@/lib/types";
 import { Tabs } from "./Tabs";
@@ -28,7 +29,7 @@ export function AllocationChart() {
           <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
             <p className="text-sm text-muted">Total value</p>
             <p className="text-3xl font-bold tracking-tight">$20,000</p>
-            <p className="mt-1 flex items-center gap-1.5 text-sm font-medium text-gain"><span className="flex h-4 w-4 items-center justify-center rounded-full bg-gain text-white"><ArrowUpRight size={10} /></span>10%</p>
+            <p className="mt-1 flex items-center gap-1.5 text-sm font-medium text-gain"><span className="flex h-4 w-4 items-center justify-center rounded-full bg-gain text-white"><HugeiconsIcon icon={ArrowUpRight01Icon} size={12} strokeWidth={1.8} /></span>10%</p>
           </div>
         </div>
         <ul className="space-y-3 sm:min-w-[170px]">

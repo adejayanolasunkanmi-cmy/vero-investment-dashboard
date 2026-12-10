@@ -1,7 +1,17 @@
 "use client";
-import { LayoutGrid, LineChart, CandlestickChart, Activity, BarChart3, Bookmark, FileSearch, PanelLeft, X } from "lucide-react";
+import { HugeiconsIcon } from "@hugeicons/react";
+import {
+  GridViewIcon as LayoutGrid,
+  ChartLineData01Icon as LineChart,
+  ChartCandlestickIcon as CandlestickChart,
+  Activity01Icon as Activity,
+  ChartBarLineIcon as BarChart3,
+  Bookmark01Icon as Bookmark,
+  FileSearchIcon as FileSearch,
+  Cancel01Icon,
+  SidebarLeft01Icon as SidebarLeft
+} from "@hugeicons/core-free-icons";
 import { cn } from "@/lib/utils";
-
 const overview = [
   { id: "dashboard", label: "Dashboard", icon: LayoutGrid },
   { id: "portfolio", label: "Portfolio", icon: LineChart },
@@ -39,7 +49,7 @@ function NavGroup({ title, items, active, collapsed, onNavigate }: {
                   on ? "bg-white font-medium text-brand-strong shadow-sm ring-1 ring-line" : "text-muted hover:bg-white/70 hover:text-ink"
                 )}
               >
-                <Icon size={18} strokeWidth={1.8} />
+<HugeiconsIcon icon={Icon} size={18} strokeWidth={1.8} />
                 {!collapsed && label}
               </button>
             </li>
@@ -49,7 +59,6 @@ function NavGroup({ title, items, active, collapsed, onNavigate }: {
     </div>
   );
 }
-
 export function AppSidebar({ active, onNavigate, collapsed, onToggleCollapsed, mobileOpen, onCloseMobile }: Props) {
   const nav = (id: string) => { onNavigate(id); onCloseMobile(); };
   return (
@@ -68,12 +77,12 @@ export function AppSidebar({ active, onNavigate, collapsed, onToggleCollapsed, m
             <span className={cn(collapsed && "lg:hidden")}>Vero</span>
           </span>
           <button onClick={onToggleCollapsed} aria-label="Toggle sidebar" className={cn("hidden rounded-lg p-1.5 text-muted hover:bg-white lg:block", collapsed && "lg:hidden")}>
-            <PanelLeft size={20} />
-          </button>
-          <button onClick={onCloseMobile} aria-label="Close menu" className="rounded-lg p-1.5 text-muted hover:bg-white lg:hidden"><X size={20} /></button>
+<HugeiconsIcon icon={SidebarLeft} size={20} />
+       </button>
+          <button onClick={onCloseMobile} aria-label="Close menu" className="rounded-lg p-1.5 text-muted hover:bg-white lg:hidden"><HugeiconsIcon icon={Cancel01Icon} size={20} strokeWidth={1.8} /></button>
         </div>
         {collapsed && (
-          <button onClick={onToggleCollapsed} aria-label="Expand sidebar" className="mb-6 hidden self-center rounded-lg p-1.5 text-muted hover:bg-white lg:block"><PanelLeft size={20} /></button>
+          <button onClick={onToggleCollapsed} aria-label="Expand sidebar" className="mb-6 hidden self-center rounded-lg p-1.5 text-muted hover:bg-white lg:block"><HugeiconsIcon icon={SidebarLeft} size={20} /></button>
         )}
         <nav className="space-y-9" aria-label="Main">
           <NavGroup title="Overview" items={overview} active={active} collapsed={collapsed} onNavigate={nav} />

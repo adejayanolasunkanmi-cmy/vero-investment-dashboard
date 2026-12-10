@@ -1,8 +1,12 @@
 "use client";
 import { useEffect, useState } from "react";
-import { Info, ArrowUpRight, type LucideIcon } from "lucide-react";
+import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react";
+import {
+  InfoIcon,
+  ArrowUpRight01Icon,
+} from "@hugeicons/core-free-icons";
 
-interface Props { title: string; value: string; icon: LucideIcon; trend?: { value: string; text: string }; note?: string; badge?: string }
+interface Props { title: string; value: string; icon:  IconSvgElement; trend?: { value: string; text: string }; note?: string; badge?: string }
 
 function useAnimatedValue(value: string) {
   const match = value.match(/^([^0-9-]*)(-?[\d,]+(?:\.\d+)?)(.*)$/);
@@ -42,15 +46,15 @@ export function PortfolioMetricCard({ title, value, icon: Icon, trend, note, bad
   const animatedValue = useAnimatedValue(value);
 
   return (
-    <div className="dashboard-card rounded-3xl border border-line bg-soft p-5 sm:p-6">
+    <div className="dashboard-card rounded-2xl border border-line bg-soft p-5 sm:p-6">
       <div className="flex items-start justify-between">
-        <p className="flex items-center gap-2 text-[15px] text-ink/80">{title}<Info size={13} className="text-muted" /></p>
-        <Icon size={22} strokeWidth={1.5} className="text-ink/70" />
+        <p className="flex items-center gap-2 text-[15px] text-ink/80">{title}<HugeiconsIcon icon={InfoIcon} size={13} className="text-muted" /></p>
+        <HugeiconsIcon icon={Icon} size={22} strokeWidth={1.5} className="text-ink/70" />
       </div>
-      <p className="mt-4 text-[28px] font-bold tracking-tight tabular-nums" aria-label={value}>{animatedValue}</p>
-      <div className="mt-4 flex items-center gap-2 text-[15px] text-muted">
+      <p className="mt-3 text-[30px] font-bold tracking-tight tabular-nums text-black" aria-label={value}>{animatedValue}</p>
+      <div className="mt-3 flex min-h-6 flex-wrap items-center gap-2 text-sm text-muted">
         {trend && (<>
-          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gain text-white"><ArrowUpRight size={12} /></span>
+          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gain text-white"><HugeiconsIcon icon={ArrowUpRight01Icon} size={12} /></span>
           <span><b className="font-semibold text-gain">{trend.value}</b> {trend.text}</span>
         </>)}
         {badge && <span className="rounded-md bg-warn-tint px-2 py-0.5 font-medium text-warn">{badge}</span>}

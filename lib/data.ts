@@ -2,12 +2,12 @@ import type { Asset, Driver, AllocationSlice, NotificationItem, PerformancePoint
 
 // Mock data only. Nothing here is live or real investment data.
 export const assets: Asset[] = [
-  { id: "sol", name: "Solana", ticker: "SOL", price: 400.5, pl: 5.9, color: "#6B5B12", glyph: "≡" },
-  { id: "aapl", name: "Apple", ticker: "AAPL", price: 600, pl: 12.7, color: "#111111", glyph: "" },
-  { id: "nvda", name: "NVIDIA", ticker: "NVDA", price: 10000, pl: 6.2, color: "#2FA10F", glyph: "N" },
-  { id: "amzn", name: "Amazon", ticker: "AMZN", price: 500, pl: 13.9, color: "#F26A0A", glyph: "a" },
-  { id: "tsla", name: "Tesla", ticker: "TSLA", price: 245.3, pl: -4.1, color: "#B91C1C", glyph: "T" },
-  { id: "msft", name: "Microsoft", ticker: "MSFT", price: 415.2, pl: 2.4, color: "#2563EB", glyph: "M" },
+  { id: "sol", name: "Solana", ticker: "SOL", price: 400.5, pl: 5.9, color: "#6B5B12", glyph: "≡", quantity: 10, averageBuyPrice: 378.19 },
+  { id: "aapl", name: "Apple", ticker: "AAPL", price: 600, pl: 12.7, color: "#111111", glyph: "", quantity: 5, averageBuyPrice: 532.42 },
+  { id: "nvda", name: "NVIDIA", ticker: "NVDA", price: 10000, pl: 6.2, color: "#2FA10F", glyph: "N", quantity: 2, averageBuyPrice: 9416.20 },
+  { id: "amzn", name: "Amazon", ticker: "AMZN", price: 500, pl: 13.9, color: "#F26A0A", glyph: "a", quantity: 8, averageBuyPrice: 439.03 },
+  { id: "tsla", name: "Tesla", ticker: "TSLA", price: 245.3, pl: -4.1, color: "#B91C1C", glyph: "T", quantity: 6, averageBuyPrice: 255.78 },
+  { id: "msft", name: "Microsoft", ticker: "MSFT", price: 415.2, pl: 2.4, color: "#2563EB", glyph: "M", quantity: 4, averageBuyPrice: 405.47 },
 ];
 
 export const drivers: Driver[] = [

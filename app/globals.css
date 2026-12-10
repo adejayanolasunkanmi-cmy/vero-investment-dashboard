@@ -31,7 +31,6 @@ body { @apply bg-canvas text-ink antialiased; }
   border-color: #D7DCE5;
   box-shadow: 0 12px 28px -20px rgb(15 17 21 / 30%);
 }
-
 .interactive-row { transition: background-color 160ms ease, transform 160ms ease; }
 .interactive-row:hover { background-color: #F8F8F9; }
 .interactive-row:active { transform: scale(0.995); }
@@ -40,3 +39,34 @@ body { @apply bg-canvas text-ink antialiased; }
 .detail-dialog { animation: dialog-enter 220ms cubic-bezier(0.2, 0.75, 0.25, 1) both; }
 @keyframes backdrop-enter { from { opacity: 0; } to { opacity: 1; } }
 @keyframes dialog-enter { from { opacity: 0; transform: translateY(8px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+/* Remove unwanted focus outlines inside dashboard cards */
+.dashboard-card *:focus {
+  outline: none !important;
+  box-shadow: none;
+}/* Subtle scrollbar for Portfolio Drivers */
+/* Clean, invisible scrollbar for Portfolio Drivers */
+.drivers-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #f3f4f6 transparent;
+}
+
+.drivers-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.drivers-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.drivers-scroll::-webkit-scrollbar-thumb {
+  background: #f3f4f6;
+  border-radius: 999px;
+}
+
+.drivers-scroll::-webkit-scrollbar-thumb:hover {
+  background: #e5e7eb;
+}
+
+.drivers-scroll::-webkit-scrollbar-button {
+  display: none;
+}

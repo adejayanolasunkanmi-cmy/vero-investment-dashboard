@@ -42,13 +42,12 @@ export function PerformanceChart() {
         <span className="flex items-center gap-2"><i className="h-2.5 w-2.5 rounded-full bg-green-600" />Performance <b className="text-gain">{fmtPct(s.portfolio)}</b></span>
         <span className="flex items-center gap-2"><i className="h-2.5 w-2.5 rounded-full bg-gray-400" />S&amp;P 500 <b className="text-gain">{fmtPct(s.benchmark)}</b></span>
       </div>
-      <div className="mt-4 h-[300px] rounded-2xl border border-line bg-white p-3 sm:h-[340px]">
+      <div className="mt-4 h-[360px] rounded-2xl border border-line bg-white p-3 sm:h-[400px]">
         {loading ? <div className="skeleton h-full w-full" /> : (
           <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={data} margin={{ top: 10, right: 12, left: -8, bottom: 0 }} accessibilityLayer>
-              <CartesianGrid strokeDasharray="4 4" vertical={false} stroke="#E5E7EB" />
-              <XAxis dataKey="label" axisLine={false} tickLine={false} tick={{ fill: "#9CA3AF", fontSize: 12 }} interval="preserveStartEnd" minTickGap={16} />
-              <YAxis axisLine={false} tickLine={false} tick={{ fill: "#9CA3AF", fontSize: 12 }} tickFormatter={(v) => `${v > 0 ? "+" : ""}${v}%`} width={52} />
+<LineChart data={data} margin={{ top: 12, right: 20, left: 0, bottom: 0 }} accessibilityLayer>
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#EEF1F5" />
+<XAxis dataKey="label" axisLine={false} tickLine={false} tick={{ fill: "#9CA3AF", fontSize: 12 }} interval={0} padding={{ left: 8, right: 8 }} />              <YAxis axisLine={false} tickLine={false} tick={{ fill: "#9CA3AF", fontSize: 12 }} tickFormatter={(v) => `${v > 0 ? "+" : ""}${v}%`} width={52} />
               <Tooltip content={<ChartTooltip />} cursor={{ stroke: "#9CA3AF", strokeWidth: 1, strokeDasharray: "4 4" }} />
               <Line type="monotone" dataKey="benchmark" stroke="#9CA3AF" strokeWidth={1.5} strokeDasharray="4 3" dot={false} activeDot={false} isAnimationActive />
               <Line type="monotone" dataKey="portfolio" stroke="#16A34A" strokeWidth={2.5} dot={false} activeDot={{ r: 7, fill: "#111", stroke: "#fff", strokeWidth: 3 }} isAnimationActive />

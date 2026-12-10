@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { Bell } from "lucide-react";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { Notification03Icon } from "@hugeicons/core-free-icons";
 import { notifications as seed } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
@@ -21,7 +22,7 @@ export function NotificationPanel() {
     <div ref={ref} className="relative">
       <button onClick={() => setOpen((o) => !o)} aria-label="Notifications" aria-expanded={open}
         className="relative flex h-12 w-12 items-center justify-center rounded-full bg-brand-tint text-brand-strong transition-colors hover:bg-blue-100">
-        <Bell size={20} />
+        <HugeiconsIcon icon={Notification03Icon} size={20} strokeWidth={1.8} />
         {unread && <span className="absolute right-3 top-3 h-2.5 w-2.5 rounded-full bg-amber-400 ring-2 ring-brand-tint" />}
       </button>
       {open && (
